@@ -1,0 +1,11 @@
+{
+  "model": "resnet18_partial_none",
+  "backbone": "resnet18",
+  "finetune": "partial",
+  "aug": "none",
+  "tta": false,
+  "params_millions": 11.181642,
+  "train_time_min": 20.811905169486998,
+  "fps": 217.76001702877983,
+  "device": "mps"
+}

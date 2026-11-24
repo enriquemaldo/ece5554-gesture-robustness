@@ -1,0 +1,5 @@
+.venv/
+data/crops/
+checkpoints/
+__pycache__/
+.DS_Store

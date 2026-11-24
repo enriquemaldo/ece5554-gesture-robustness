@@ -1,0 +1,9 @@
+model,kind,level,region,accuracy,macro_f1,n
+resnet18_partial_none,occlusion_rect,0.25,fingers,0.6334858886346301,0.6134344818742178,2622
+resnet18_partial_none,occlusion_rect,0.25,palm,0.7673531655225019,0.7581167934042516,2622
+resnet18_partial_none,occlusion_rect,0.4,fingers,0.5080091533180778,0.4806721358753884,2622
+resnet18_partial_none,occlusion_rect,0.4,palm,0.6853546910755148,0.6700568608037752,2622
+resnet18_partial_none,occlusion_object,0.25,fingers,0.6838291380625476,0.6671066802013518,2622
+resnet18_partial_none,occlusion_object,0.25,palm,0.7479023646071701,0.7520169029829503,2622
+resnet18_partial_none,occlusion_object,0.4,fingers,0.5472921434019832,0.5332866442081993,2622
+resnet18_partial_none,occlusion_object,0.4,palm,0.6193745232646835,0.621896162066752,2622

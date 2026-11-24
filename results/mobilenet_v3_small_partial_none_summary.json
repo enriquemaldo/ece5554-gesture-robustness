@@ -1,0 +1,11 @@
+{
+  "model": "mobilenet_v3_small_partial_none",
+  "backbone": "mobilenet_v3_small",
+  "finetune": "partial",
+  "aug": "none",
+  "tta": false,
+  "params_millions": 1.528106,
+  "train_time_min": 12.107749835650127,
+  "fps": 168.08342307029974,
+  "device": "mps"
+}
