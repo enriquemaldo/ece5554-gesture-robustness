@@ -1,0 +1,7 @@
+.venv/
+data/crops/
+keypoints/cache/
+keypoints/hand_landmarker.task
+checkpoints/
+__pycache__/
+.DS_Store

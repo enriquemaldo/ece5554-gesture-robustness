@@ -1,0 +1,9 @@
+model,kind,level,region,accuracy,macro_f1,n
+mobilenet_v3_small_partial_none,occlusion_rect,0.25,fingers,0.7025171624713958,0.6824713764253766,2622
+mobilenet_v3_small_partial_none,occlusion_rect,0.25,palm,0.8276125095347063,0.8284022910540465,2622
+mobilenet_v3_small_partial_none,occlusion_rect,0.4,fingers,0.5526315789473685,0.5181083129741885,2622
+mobilenet_v3_small_partial_none,occlusion_rect,0.4,palm,0.717391304347826,0.7059926623952988,2622
+mobilenet_v3_small_partial_none,occlusion_object,0.25,fingers,0.7273073989321129,0.721729362762993,2622
+mobilenet_v3_small_partial_none,occlusion_object,0.25,palm,0.7780320366132724,0.7784047164748487,2622
+mobilenet_v3_small_partial_none,occlusion_object,0.4,fingers,0.602974828375286,0.5917537001410984,2622
+mobilenet_v3_small_partial_none,occlusion_object,0.4,palm,0.6941266209000763,0.6901043339534765,2622
