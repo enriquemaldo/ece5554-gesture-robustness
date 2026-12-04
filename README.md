@@ -100,5 +100,4 @@ python make_samples.py      # samples/inputs/ and samples/outputs/
 
 PyTorch and torchvision (network architectures and ImageNet weights), Google MediaPipe Hand
 Landmarker (pre-trained hand landmark model, used unmodified), scikit-learn, OpenCV, Pillow,
-NumPy, pandas and Matplotlib. All other code in this repository was developed for this project;
-see the report for citations and for how generative AI tools were used.
+NumPy, pandas and Matplotlib. All other code in this repository was developed for this project.
