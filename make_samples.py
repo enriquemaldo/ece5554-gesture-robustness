@@ -31,6 +31,7 @@ from degrade import degrade
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "keypoints"))
+sys.path.insert(0, os.path.join(ROOT, "cnn"))
 
 CONDITIONS = [("clean", "clean", 0), ("occlusion40", "occlusion_rect", 0.4), ("noise30", "noise", 30)]
 OUT_IN = os.path.join("samples", "inputs")

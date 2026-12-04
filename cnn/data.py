@@ -1,6 +1,13 @@
 """PyTorch datasets for hand crops (training, degraded testing, and your real set)."""
-import glob
 import os
+import sys
+
+# Run from the repository root (e.g. python cnn/train.py); make the shared modules importable.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.append(ROOT)
+
+import glob
 
 import numpy as np
 import torch

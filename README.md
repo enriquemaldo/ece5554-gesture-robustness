@@ -16,7 +16,7 @@ The full report is in `report/index.html` (open it in a web browser).
 | `common.py`, `prepare_data.py` | Shared settings; hand cropping and the subject-based train/val/test split |
 | `degrade.py` | Shared occlusions and degradations (fixed seeds, identical for every method) |
 | `data/meta.csv` | The shared split: one row per hand crop (path, gesture, split, subject, hand box) |
-| `data.py`, `models.py`, `train.py`, `evaluate.py`, `gradcam.py` | Method 1: CNN with transfer learning (MobileNetV3-Small, ResNet-18) |
+| `cnn/` | Method 1: CNN with transfer learning (MobileNetV3-Small, ResNet-18) |
 | `hog_svm/` | Method 2: HOG + SVM |
 | `keypoints/` | Method 3: MediaPipe hand landmarks + MLP classifier (see `keypoints/README.md`) |
 | `plot_results.py` | Combined charts and summary table for all methods |
@@ -52,15 +52,17 @@ To preview every degradation on a test image: `python degrade.py --preview`
 
 ## 2. Method 1: CNN with transfer learning
 
+Run these from the main repository folder (not from inside `cnn/`).
+
 ```bash
-python train.py                               # MobileNetV3-Small (about 12 min on an M1 GPU)
-python train.py --backbone resnet18           # ResNet-18 (about 21 min)
-python evaluate.py checkpoints/*.pt           # clean + all degradations, confusion matrices, speed
-python evaluate.py checkpoints/*.pt --regions # fingers vs palm occlusion
-python gradcam.py checkpoints/mobilenet_v3_small_partial_none.pt checkpoints/resnet18_partial_none.pt
+python cnn/train.py                               # MobileNetV3-Small (about 12 min on an M1 GPU)
+python cnn/train.py --backbone resnet18           # ResNet-18 (about 21 min)
+python cnn/evaluate.py checkpoints/*.pt           # clean + all degradations, confusion matrices, speed
+python cnn/evaluate.py checkpoints/*.pt --regions # fingers vs palm occlusion
+python cnn/gradcam.py checkpoints/mobilenet_v3_small_partial_none.pt checkpoints/resnet18_partial_none.pt
 ```
 
-Model checkpoints are not included in the repository (they can be recreated with `train.py`).
+Model checkpoints are not included in the repository (they can be recreated with `cnn/train.py`).
 
 ## 3. Method 2: HOG + SVM
 
@@ -70,6 +72,8 @@ Results are saved as `results/hog_svm_degradations.csv` and `results/hog_svm_reg
 in the shared format (`model, kind, level, region, accuracy, macro_f1, n`).
 
 ## 4. Method 3: Keypoints (MediaPipe + MLP)
+
+As with the CNN, run these from the main repository folder.
 
 ```bash
 python keypoints/extract.py       # MediaPipe landmarks for every image and test condition (about 45 min)
@@ -96,4 +100,5 @@ python make_samples.py      # samples/inputs/ and samples/outputs/
 
 PyTorch and torchvision (network architectures and ImageNet weights), Google MediaPipe Hand
 Landmarker (pre-trained hand landmark model, used unmodified), scikit-learn, OpenCV, Pillow,
-NumPy, pandas and Matplotlib. All other code in this repository was developed for this project.
+NumPy, pandas and Matplotlib. All other code in this repository was developed for this project;
+see the report for citations and for how generative AI tools were used.

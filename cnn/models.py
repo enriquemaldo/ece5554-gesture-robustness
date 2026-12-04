@@ -1,4 +1,12 @@
 """Pretrained backbones, freezing for the fine-tuning modes, and checkpoint loading."""
+import os
+import sys
+
+# Run from the repository root (e.g. python cnn/train.py); make the shared modules importable.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.append(ROOT)
+
 import torch
 import torch.nn as nn
 from torchvision import models

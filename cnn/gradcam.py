@@ -1,15 +1,22 @@
 """Grad-CAM heatmaps: where does each model look, on clean vs occluded hands?
 
 Examples:
-    python gradcam.py checkpoints/mobilenet_v3_small_partial_none.pt
-    python gradcam.py checkpoints/mobilenet_v3_small_partial_none.pt checkpoints/mobilenet_v3_small_partial_combined.pt
-    python gradcam.py checkpoints/X.pt --kind occlusion_object --level 0.4 --n 10
+    python cnn/gradcam.py checkpoints/mobilenet_v3_small_partial_none.pt
+    python cnn/gradcam.py checkpoints/mobilenet_v3_small_partial_none.pt checkpoints/mobilenet_v3_small_partial_combined.pt
+    python cnn/gradcam.py checkpoints/X.pt --kind occlusion_object --level 0.4 --n 10
 
 Each model gets one figure: rows = test images; columns = clean image, clean
 heatmap, degraded image, degraded heatmap (titles show true/predicted labels).
 """
-import argparse
 import os
+import sys
+
+# Run from the repository root (e.g. python cnn/train.py); make the shared modules importable.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.append(ROOT)
+
+import argparse
 
 import matplotlib
 matplotlib.use("Agg")

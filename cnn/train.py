@@ -1,20 +1,27 @@
 """Step 2: fine-tune a pretrained CNN on the hand crops.
 
 Examples:
-    python train.py                                   # baseline: MobileNetV3-Small, partial fine-tune, no extra aug
-    python train.py --aug erasing                     # random erasing
-    python train.py --aug objects                     # pasted object cutouts
-    python train.py --aug combined                    # all degradations
-    python train.py --finetune head                   # frozen backbone
-    python train.py --finetune full
-    python train.py --backbone resnet18
+    python cnn/train.py                                   # baseline: MobileNetV3-Small, partial fine-tune, no extra aug
+    python cnn/train.py --aug erasing                     # random erasing
+    python cnn/train.py --aug objects                     # pasted object cutouts
+    python cnn/train.py --aug combined                    # all degradations
+    python cnn/train.py --finetune head                   # frozen backbone
+    python cnn/train.py --finetune full
+    python cnn/train.py --backbone resnet18
 
 Saves checkpoints/<name>.pt and checkpoints/<name>_history.json
 """
+import os
+import sys
+
+# Run from the repository root (e.g. python cnn/train.py); make the shared modules importable.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.append(ROOT)
+
 import argparse
 import copy
 import json
-import os
 import time
 
 import torch

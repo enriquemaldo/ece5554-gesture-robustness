@@ -1,17 +1,24 @@
 """Step 3: test trained models on clean, degraded, region-occluded, and real images.
 
 Examples:
-    python evaluate.py checkpoints/mobilenet_v3_small_partial_none.pt            # clean + all degradations
-    python evaluate.py checkpoints/*.pt                                          # every model
-    python evaluate.py checkpoints/X.pt --tta                                    # with test-time augmentation
-    python evaluate.py checkpoints/*.pt --regions                                # fingers vs palm (Exp. 4)
-    python evaluate.py checkpoints/*.pt --real                                   # your recorded set (Exp. 6)
+    python cnn/evaluate.py checkpoints/mobilenet_v3_small_partial_none.pt            # clean + all degradations
+    python cnn/evaluate.py checkpoints/*.pt                                          # every model
+    python cnn/evaluate.py checkpoints/X.pt --tta                                    # with test-time augmentation
+    python cnn/evaluate.py checkpoints/*.pt --regions                                # fingers vs palm (Exp. 4)
+    python cnn/evaluate.py checkpoints/*.pt --real                                   # your recorded set (Exp. 6)
 
 Writes results/<model>[_tta]_<set>.csv, a summary json, and confusion matrices.
 """
+import os
+import sys
+
+# Run from the repository root (e.g. python cnn/train.py); make the shared modules importable.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.append(ROOT)
+
 import argparse
 import json
-import os
 import time
 
 import numpy as np
