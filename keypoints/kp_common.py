@@ -148,12 +148,15 @@ def load_cache(split, key):
 # the helper is restarted and that image counts as "no hand found".
 # ---------------------------------------------------------------------------
 def _detector_loop(conn, pad, min_conf):
+    from PIL import Image
     det = Detector(pad=pad, min_conf=min_conf)
     while True:
-        arr = conn.recv()
+        try:
+            arr = conn.recv()
+        except (EOFError, OSError, KeyboardInterrupt):
+            break                               # main script finished or was stopped
         if arr is None:
             break
-        from PIL import Image
         conn.send(det(Image.fromarray(arr)))
 
 
@@ -186,6 +189,8 @@ class SafeDetector:
     def close(self):
         try:
             self.conn.send(None)
+            self.proc.join(timeout=5)
         except Exception:
             pass
-        self.proc.kill()
+        if self.proc.is_alive():
+            self.proc.kill()

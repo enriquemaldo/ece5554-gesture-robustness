@@ -86,8 +86,8 @@ def main():
                                              color="green" if pred == y else "red")
         for ax in axes.flat:
             ax.axis("off")
-        fig.suptitle(f"{ckpt['name']}  |  clean vs {args.kind} {args.level}", fontsize=9)
-        fig.tight_layout()
+        fig.suptitle(f"{ckpt['name']}  |  clean vs {args.kind} {args.level}", fontsize=9, y=0.999)
+        fig.tight_layout(rect=(0, 0, 1, 0.985))
         out = os.path.join(RESULTS_DIR, f"gradcam_{ckpt['name']}_{args.kind}_{args.level}.png")
         fig.savefig(out, dpi=130)
         plt.close(fig)

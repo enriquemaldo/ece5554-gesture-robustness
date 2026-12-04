@@ -1,126 +1,100 @@
-# CNN with Transfer Learning — Hand Gesture Recognition Under Degradation
+# Robustness of Hand Gesture Recognition Under Occlusion and Image Degradation
 
-Code for the CNN part of the project, matching the submitted proposal: a
-pretrained CNN (MobileNetV3-Small, with ResNet-18 for comparison) fine-tuned on
-HaGRID hand crops, then tested on clean images and on occlusion, blur, noise
-and reduced resolution.
+ECE 5554 Computer Vision, Fall 2026 · Curtis Zgoda, Enrique Maldonado
 
-| File | What it does |
+We compare three ways of recognizing 10 hand gestures from the HaGRID dataset (a fine-tuned
+CNN, HOG + SVM, and a keypoint-based method using Google's MediaPipe) on clean images and under
+controlled occlusion, blur, pixel noise and reduced resolution. All methods use the same hand
+crops, the same subject-independent split, and identical degraded test images.
+
+The full report is in `report/index.html` (open it in a web browser).
+
+## Folder layout
+
+| Path | Contents |
 |---|---|
-| `common.py` | Settings: gesture classes, paths, crop size |
-| `prepare_data.py` | Crops hands from HaGRID and makes the subject-based train/val/test split |
-| `degrade.py` | The degradations and their severity levels; `--preview` shows them |
-| `data.py`, `models.py` | PyTorch dataset, backbones, freezing |
-| `train.py` | Two-phase fine-tuning (head first, then the last blocks) |
-| `evaluate.py` | Accuracy, macro F1, confusion matrices and speed for every condition |
-| `gradcam.py` | Grad-CAM heatmaps, clean vs degraded |
-| `plot_results.py` | Robustness curves, summary table, fingers-vs-palm plot |
+| `common.py`, `prepare_data.py` | Shared settings; hand cropping and the subject-based train/val/test split |
+| `degrade.py` | Shared occlusions and degradations (fixed seeds, identical for every method) |
+| `data/meta.csv` | The shared split: one row per hand crop (path, gesture, split, subject, hand box) |
+| `data.py`, `models.py`, `train.py`, `evaluate.py`, `gradcam.py` | Method 1: CNN with transfer learning (MobileNetV3-Small, ResNet-18) |
+| `hog_svm/` | Method 2: HOG + SVM |
+| `keypoints/` | Method 3: MediaPipe hand landmarks + MLP classifier (see `keypoints/README.md`) |
+| `plot_results.py` | Combined charts and summary table for all methods |
+| `gesture_examples.py`, `make_samples.py` | Report figure of the 10 gestures; sample inputs/outputs |
+| `results/` | All result tables (CSV) and figures |
+| `samples/` | Example input images and each method's predictions on them |
+| `report/` | Final report web page |
 
----
-
-## 0. Setup (once)
+## Setup
 
 ```bash
-cd gesture-cnn
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -c "from common import get_device; print(get_device())"   # should print "mps" on an M1 Mac
 ```
 
-In VS Code: open the folder, Cmd+Shift+P → "Python: Select Interpreter" →
-choose `.venv`, and run the commands in VS Code's terminal.
+Tested with Python 3.11 on macOS (Apple M1). The CNN uses an NVIDIA or Apple GPU if available,
+otherwise the CPU.
 
-## 1. Data and the shared split
+## 1. Data
 
-1. Download **HaGRID Sample 30k 384p** from Kaggle and unzip it.
-2. Agree on the gesture classes with your team and set them in `common.py` (`CLASSES`).
-3. Run:
+The dataset is not included because of its size. Download **HaGRID Sample 30k 384p** from Kaggle:
+https://www.kaggle.com/datasets/innominate817/hagrid-sample-30k-384p , unzip it, then run:
 
 ```bash
 python prepare_data.py --hagrid /path/to/hagrid-sample-30k-384p
 ```
 
-This writes the hand crops to `data/crops/` and the split to `data/meta.csv`.
-**Share `data/meta.csv` with your teammates.** It lists every image, its class,
-its split (train/val/test) and the hand box, so all three methods use exactly
-the same split, as the proposal promises.
+This writes the 224 × 224 hand crops to `data/crops/` and recreates `data/meta.csv`
+(17,620 crops: 12,338 train / 2,660 val / 2,622 test, split by subject; the split is deterministic).
 
-## 2. Check the degradations
+To preview every degradation on a test image: `python degrade.py --preview`
 
-```bash
-python degrade.py --preview
-```
-
-Open `results/degradation_preview_*.png` to see every condition. For more
-realistic occlusions, put 20–50 transparent PNG images of objects (cups,
-phones, pens...) in `data/objects/`; otherwise random shapes are used.
-
-**Share `degrade.py` with your teammates too.** It is the shared degradation
-generator. Calling `degrade(img, kind, level, info, np.random.default_rng([0, i]))`
-for test image number `i` gives exactly the same degraded image for every method.
-
-## 3. Train
-
-Quick test first (a few minutes), then the real models:
+## 2. Method 1: CNN with transfer learning
 
 ```bash
-python train.py --max-train 2000 --head-epochs 1 --ft-epochs 1 --name smoke_test
-python train.py                          # MobileNetV3-Small (main model)
-python train.py --backbone resnet18      # ResNet-18 (comparison backbone)
+python train.py                               # MobileNetV3-Small (about 12 min on an M1 GPU)
+python train.py --backbone resnet18           # ResNet-18 (about 21 min)
+python evaluate.py checkpoints/*.pt           # clean + all degradations, confusion matrices, speed
+python evaluate.py checkpoints/*.pt --regions # fingers vs palm occlusion
+python gradcam.py checkpoints/mobilenet_v3_small_partial_none.pt checkpoints/resnet18_partial_none.pt
 ```
 
-Checkpoints are saved in `checkpoints/`.
+Model checkpoints are not included in the repository (they can be recreated with `train.py`).
 
-## 4. Evaluate (clean baseline, degradation robustness, per-gesture, speed)
+## 3. Method 2: HOG + SVM
+
+*(To be completed by Curtis: how to run the HOG + SVM training and evaluation.)*
+
+Results are saved as `results/hog_svm_degradations.csv` and `results/hog_svm_regions.csv`
+in the shared format (`model, kind, level, region, accuracy, macro_f1, n`).
+
+## 4. Method 3: Keypoints (MediaPipe + MLP)
 
 ```bash
-python evaluate.py checkpoints/mobilenet_v3_small_partial_none.pt checkpoints/resnet18_partial_none.pt
+python keypoints/extract.py       # MediaPipe landmarks for every image and test condition (about 45 min)
+python keypoints/train_kp.py      # train the classifier (seconds)
+python keypoints/evaluate_kp.py   # accuracy, detection rate, confusion matrices, speed
+python keypoints/visualize_kp.py  # landmark drawings, clean vs degraded
 ```
 
-For every condition this records accuracy and macro F1 in
-`results/<model>_degradations.csv`, confusion matrices in
-`results/<model>_degradations_confusion.npz` (PNG images for clean and 40%
-occlusion), and the inference speed in `results/<model>_summary.json`.
+The MediaPipe hand model (about 8 MB) is downloaded automatically on the first run.
 
-## 5. Occlusion location (fingers vs palm)
+## 5. Combined results and samples
 
 ```bash
-python evaluate.py checkpoints/mobilenet_v3_small_partial_none.pt --regions
+python plot_results.py      # results/robustness_curves.png, regions.png, summary.csv for all methods
+python gesture_examples.py  # results/gesture_examples.png
+python make_samples.py      # samples/inputs/ and samples/outputs/
 ```
 
-## 6. Failure analysis (Grad-CAM)
+`samples/inputs/` has one test hand per gesture, clean, with 40% occlusion, and with pixel noise
+(σ = 30), produced exactly as in the experiments. `samples/outputs/predictions.csv` and
+`sample_predictions.png` show each method's prediction for every sample input.
 
-```bash
-python gradcam.py checkpoints/mobilenet_v3_small_partial_none.pt
-python gradcam.py checkpoints/mobilenet_v3_small_partial_none.pt --kind blur --level 5
-python gradcam.py checkpoints/mobilenet_v3_small_partial_none.pt --kind noise --level 50
-python gradcam.py checkpoints/mobilenet_v3_small_partial_none.pt --kind lowres --level 8
-```
+## Code we did not write
 
-## 7. Plots and summary table
-
-```bash
-python plot_results.py
-```
-
-* `results/robustness_curves.png`: accuracy vs severity for each degradation
-* `results/summary.csv`: clean accuracy, macro F1, accuracy retention at 40% occlusion, speed
-* `results/regions.png`: fingers vs palm
-* `results/training_curves.png`: validation accuracy per epoch
-
-To put your teammates' methods on the same robustness chart, have them save
-their results in the same CSV format (`model, kind, level, region, accuracy,
-macro_f1, n`) as `results/<method>_degradations.csv`, then rerun `plot_results.py`.
-
----
-
-## Tips
-
-* **Slow training:** use `--max-train 5000`, fewer classes, or `--finetune head`.
-* **Out of memory:** `--batch-size 32`.
-* **DataLoader errors:** add `--workers 0`.
-* **"operator not implemented for MPS":** run `export PYTORCH_ENABLE_MPS_FALLBACK=1` first.
-* `train.py` also has `--finetune head|full` and `--aug erasing|objects|combined`,
-  and `evaluate.py` has `--tta` and `--real`. They aren't part of the proposal,
-  but they're there if you want extra experiments for the final report.
+PyTorch and torchvision (network architectures and ImageNet weights), Google MediaPipe Hand
+Landmarker (pre-trained hand landmark model, used unmodified), scikit-learn, OpenCV, Pillow,
+NumPy, pandas and Matplotlib. All other code in this repository was developed for this project;
+see the report for citations and for how generative AI tools were used.

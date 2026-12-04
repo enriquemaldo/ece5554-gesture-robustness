@@ -1,0 +1,31 @@
+image,condition,true_gesture,keypoints_mediapipe
+inputs/call_clean.jpg,clean,call,call
+inputs/call_occlusion40.jpg,occlusion40,call,call
+inputs/call_noise30.jpg,noise30,call,no hand
+inputs/dislike_clean.jpg,clean,dislike,dislike
+inputs/dislike_occlusion40.jpg,occlusion40,dislike,dislike
+inputs/dislike_noise30.jpg,noise30,dislike,no hand
+inputs/fist_clean.jpg,clean,fist,fist
+inputs/fist_occlusion40.jpg,occlusion40,fist,no hand
+inputs/fist_noise30.jpg,noise30,fist,no hand
+inputs/four_clean.jpg,clean,four,four
+inputs/four_occlusion40.jpg,occlusion40,four,no hand
+inputs/four_noise30.jpg,noise30,four,one
+inputs/like_clean.jpg,clean,like,no hand
+inputs/like_occlusion40.jpg,occlusion40,like,no hand
+inputs/like_noise30.jpg,noise30,like,no hand
+inputs/ok_clean.jpg,clean,ok,ok
+inputs/ok_occlusion40.jpg,occlusion40,ok,no hand
+inputs/ok_noise30.jpg,noise30,ok,no hand
+inputs/one_clean.jpg,clean,one,one
+inputs/one_occlusion40.jpg,occlusion40,one,no hand
+inputs/one_noise30.jpg,noise30,one,no hand
+inputs/palm_clean.jpg,clean,palm,palm
+inputs/palm_occlusion40.jpg,occlusion40,palm,no hand
+inputs/palm_noise30.jpg,noise30,palm,no hand
+inputs/peace_clean.jpg,clean,peace,peace
+inputs/peace_occlusion40.jpg,occlusion40,peace,no hand
+inputs/peace_noise30.jpg,noise30,peace,no hand
+inputs/rock_clean.jpg,clean,rock,rock
+inputs/rock_occlusion40.jpg,occlusion40,rock,no hand
+inputs/rock_noise30.jpg,noise30,rock,no hand

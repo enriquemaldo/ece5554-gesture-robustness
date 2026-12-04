@@ -61,8 +61,8 @@ def main():
             pred = K.CLASSES[int(clf.predict(K.features(lm)[None])[0])] if lm is not None else "no hand"
             ok = pred == K.CLASSES[y[j]]
             draw(axes[r, c], im, lm, f"true: {K.CLASSES[y[j]]} | pred: {pred}", ok)
-    fig.suptitle(f"Keypoints: clean vs {args.kind} {level}", fontsize=9)
-    fig.tight_layout()
+    fig.suptitle(f"Keypoints: clean vs {args.kind} {level}", fontsize=9, y=0.999)
+    fig.tight_layout(rect=(0, 0, 1, 0.985))
     out = os.path.join(K.RESULTS_DIR, f"keypoints_landmarks_{args.kind}_{level}.png")
     fig.savefig(out, dpi=130); plt.close(fig)
     print(f"Saved {out}")
