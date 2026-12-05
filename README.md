@@ -3,8 +3,8 @@
 ECE 5554 Computer Vision, Fall 2026 · Curtis Zgoda, Enrique Maldonado
 
 We compare three ways of recognizing 10 hand gestures from the HaGRID dataset (a fine-tuned
-CNN, HOG + SVM, and a keypoint-based method using Google's MediaPipe) on clean images and under
-controlled occlusion, blur, pixel noise and reduced resolution. All methods use the same hand
+CNN, HOG features with gradient-boosted trees, and a keypoint-based method using Google's
+MediaPipe) on clean images and under controlled occlusion, blur, pixel noise and reduced resolution. All methods use the same hand
 crops, the same subject-independent split, and identical degraded test images.
 
 The full report is in `report/index.html` (open it in a web browser).
@@ -17,7 +17,7 @@ The full report is in `report/index.html` (open it in a web browser).
 | `degrade.py` | Shared occlusions and degradations (fixed seeds, identical for every method) |
 | `data/meta.csv` | The shared split: one row per hand crop (path, gesture, split, subject, hand box) |
 | `cnn/` | Method 1: CNN with transfer learning (MobileNetV3-Small, ResNet-18) |
-| `hog_svm/` | Method 2: HOG + SVM |
+| `hog/` | Method 2: HOG features + gradient-boosted trees (parameter searches in `hog/experiments/`) |
 | `keypoints/` | Method 3: MediaPipe hand landmarks + MLP classifier (see `keypoints/README.md`) |
 | `plot_results.py` | Combined charts and summary table for all methods |
 | `gesture_examples.py`, `make_samples.py` | Report figure of the 10 gestures; sample inputs/outputs |
@@ -64,11 +64,22 @@ python cnn/gradcam.py checkpoints/mobilenet_v3_small_partial_none.pt checkpoints
 
 Model checkpoints are not included in the repository (they can be recreated with `cnn/train.py`).
 
-## 3. Method 2: HOG + SVM
+## 3. Method 2: HOG + gradient-boosted trees
 
-*(To be completed by Curtis: how to run the HOG + SVM training and evaluation.)*
+The HOG method uses its own requirements file in a separate virtual environment, because the
+saved model `hog/hog_gbt.joblib` was created with scikit-learn 1.6.1:
 
-Results are saved as `results/hog_svm_degradations.csv` and `results/hog_svm_regions.csv`
+```bash
+python3 -m venv .venv-hog && source .venv-hog/bin/activate
+pip install -r hog/requirements.txt
+python hog/train_hog.py               # extract HOG features and train the classifier (about 3 min on a CPU)
+python hog/evaluate_hog.py            # clean + all degradations, confusion matrices
+python hog/evaluate_hog.py --regions  # fingers vs palm occlusion
+```
+
+The scripts in `hog/experiments/` are the validation-set searches used to choose the HOG
+settings, the classifier, and its parameters; their results are in `hog/experiments/results/`.
+Results are saved as `results/hog_gbt_degradations.csv` and `results/hog_gbt_regions.csv`
 in the shared format (`model, kind, level, region, accuracy, macro_f1, n`).
 
 ## 4. Method 3: Keypoints (MediaPipe + MLP)

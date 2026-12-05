@@ -5,3 +5,4 @@ keypoints/hand_landmarker.task
 checkpoints/
 __pycache__/
 .DS_Store
+.venv-hog/
