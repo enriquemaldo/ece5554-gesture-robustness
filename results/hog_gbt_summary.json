@@ -1,0 +1,12 @@
+{
+  "model": "hog_gbt",
+  "backbone": "OpenCV HOG + HistGradientBoostingClassifier",
+  "train_time_min": 2.732891777783334,
+  "fps": null,
+  "params_millions": null,
+  "end_to_end_fps": 809.2448352193722,
+  "speed_note": "End-to-end clean test benchmark includes original image loading, crop reconstruction, HOG extraction and classifier prediction. Not directly comparable with the CNN model-only FPS benchmark.",
+  "device": "CPU",
+  "feature_count": 10800,
+  "boosting_iterations": 127
+}

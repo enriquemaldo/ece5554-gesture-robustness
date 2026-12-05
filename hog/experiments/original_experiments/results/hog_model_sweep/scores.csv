@@ -1,0 +1,8 @@
+model,validation_accuracy,training_seconds,prediction_seconds
+linear_svm_C_1,0.8217510797016098,78.772,0.014
+linear_svm_C_0.1,0.8254809579897919,51.756,0.009
+linear_svm_C_10,0.7891637220259128,135.877,0.009
+logistic_regression,0.8268551236749117,8.878,0.009
+random_forest,0.8294071456615626,103.066,0.237
+extra_trees,0.8333333333333334,17.923,0.288
+gradient_boosted_trees,0.8301923831959168,104.99,0.804

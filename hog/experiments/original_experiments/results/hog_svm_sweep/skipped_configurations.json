@@ -1,0 +1,42 @@
+[
+  {
+    "window": 96,
+    "cell": 4,
+    "block": 16,
+    "stride": 4,
+    "bins": 18,
+    "reason": "dense size 2,587,447,720 exceeds liblinear's int32 entry limit"
+  },
+  {
+    "window": 128,
+    "cell": 4,
+    "block": 12,
+    "stride": 4,
+    "bins": 18,
+    "reason": "dense size 2,970,278,344 exceeds liblinear's int32 entry limit"
+  },
+  {
+    "window": 128,
+    "cell": 4,
+    "block": 16,
+    "stride": 4,
+    "bins": 9,
+    "reason": "dense size 2,467,171,432 exceeds liblinear's int32 entry limit"
+  },
+  {
+    "window": 128,
+    "cell": 4,
+    "block": 16,
+    "stride": 4,
+    "bins": 12,
+    "reason": "dense size 3,289,548,328 exceeds liblinear's int32 entry limit"
+  },
+  {
+    "window": 128,
+    "cell": 4,
+    "block": 16,
+    "stride": 4,
+    "bins": 18,
+    "reason": "dense size 4,934,302,120 exceeds liblinear's int32 entry limit"
+  }
+]
